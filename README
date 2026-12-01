@@ -1,0 +1,27 @@
+# Ev Cihaz Yönetimi (NYP Laboratuvar Projesi)
+
+C# dili ve Nesne Yönelimli Programlama (OOP) prensipleri (soyutlama, kalıtım, arayüzler ve çok biçimlilik) kullanılarak geliştirilmiş konsol tabanlı akıllı ev cihazı yönetim uygulamasıdır.
+
+## Özellikler
+
+- **Cihaz Listeleme:** Sistemde kayıtlı tüm cihazların kimlik, ad, tür, açık/kapalı durumu ve cihaz türüne özgü ayar bilgilerini listeler.
+- **Yeni Cihaz Ekleme:** Benzersiz kimlik numarası ile sisteme yeni **Lamba**, **Klima** veya **Güvenlik Sistemi** ekler (tüm cihazlar başlangıçta kapalı olarak oluşturulur).
+- **Cihaz Açma / Kapatma:** Kimlik numarasına göre cihazları açar veya kapatır. Cihaz kapatılıp tekrar açıldığında önceki parlaklık veya sıcaklık ayarları korunur.
+- **Cihaz Ayarlama:** Yalnızca ayarlanabilir (`IAyarlanabilir`) ve açık durumda olan cihazların ayarlarını günceller:
+  - **Lamba:** Parlaklık ayarı (`1 - 100` arası, varsayılan `%50`).
+  - **Klima:** Hedef sıcaklık ayarı (`16 - 30 °C` arası, varsayılan `24 °C`).
+  - **Güvenlik Sistemi:** Ayarlanabilir değildir; yalnızca açılıp kapatılabilir.
+
+## Proje Yapısı
+
+```text
+EvCihazYonetimi/
+├── EvCihazYonetimi.csproj
+├── Program.cs
+├── Interfaces/
+│   └── IAyarlanabilir.cs
+└── Models/
+    ├── Cihaz.cs
+    ├── Lamba.cs
+    ├── Klima.cs
+    └── GuvenlikSistemi.cs
